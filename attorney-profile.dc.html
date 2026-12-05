@@ -6,14 +6,11 @@
 <script src="./support.js"></script>
 </head>
 <body>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0e0e10"/><text x="50" y="58" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">LMNG</text></svg></template>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/effects.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/styles.css">
-  <script src="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="lmng-styles.css">
+  <script src="lmng-bundle.js"></script>
   <style>body{margin:0;background:var(--paper-0);font-family:var(--font-body);color:var(--ink-900)} a{color:var(--navy-700)} a:hover{color:var(--navy-900)}
   @media (max-width: 980px){
     nav{display:none!important}
@@ -54,7 +51,7 @@
       <div style="animation: pageRise 1300ms cubic-bezier(0.16,1,0.3,1) 100ms both; display: flex; align-items: center; gap: 28px; margin-top: 26px">
         <div style="width: 110px; height: 110px; border-radius: 9999px; background: var(--paper-100); border: 1px solid var(--ink-100); display: flex; align-items: center; justify-content: center; flex: none; position: relative; overflow: hidden">
           <span style="font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--ink-300)">{{ initials }}</span>
-          <div style="position: absolute; inset: 0; background-image: {{ photoBg }}; background-size: cover; background-position: center 15%"></div>
+          <div style="position: absolute; inset: 0; background-image: {{ photoBg }}; background-size: cover; background-position: center top"></div>
         </div>
         <div>
           <h1 style="font-family: var(--font-display); font-size: 42px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink-900)">{{ name }}</h1>
@@ -106,7 +103,6 @@
         </sc-if>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
-        <a href="contact.dc.html" style="display: block; text-align: center; background: var(--navy-700); color: var(--paper-0); border-radius: 9999px; padding: 14px 24px; font-size: 15px; font-weight: 600; text-decoration: none" style-hover="background: var(--navy-900)">Schedule a consultation</a>
         <a href="attorneys.dc.html" style="display: block; text-align: center; border: 1px solid var(--ink-200); color: var(--ink-900); border-radius: 9999px; padding: 13px 24px; font-size: 15px; font-weight: 600; text-decoration: none" style-hover="background: var(--paper-50)">All attorneys</a>
       </div>
     </div>
@@ -136,8 +132,8 @@ class Component extends DCLogic {
             'Counseled boards of directors, special committees and senior management on corporate governance and fiduciary duties.'
           ]},
           { title: 'Education', items: [
-            'J.D., The Ohio State University Michael E. Moritz College of Law, 1996 — Summa Cum Laude, Order of the Coif, Ohio State Law Journal',
-            'B.A. in History, The Ohio State University, 1991 — Summa Cum Laude with Honors, Phi Beta Kappa'
+            'J.D., The Ohio State University Michael E. Moritz College of Law — Summa Cum Laude, Order of the Coif, Ohio State Law Journal',
+            'B.A. in History, The Ohio State University — Summa Cum Laude with Honors, Phi Beta Kappa'
           ]},
           { title: 'Memberships & affiliations', items: ['American Bar Association', 'Ohio State Bar Association', 'Columbus Bar Association', 'Association for Corporate Growth'] },
           { title: 'Bar admissions', items: ['Ohio'] }
@@ -160,7 +156,7 @@ class Component extends DCLogic {
             'Represented First American Title Insurance Company in a putative class action in Illinois federal court.',
             'Represented the motorsports division of GM in a dispute with a promoter over sponsorships of NASCAR racing teams.'
           ]},
-          { title: 'Education', items: ['J.D., University of Cincinnati College of Law, 1994', 'B.A. in International Relations, Stanford University, 1988'] },
+          { title: 'Education', items: ['J.D., University of Cincinnati College of Law', 'B.A. in International Relations, Stanford University'] },
           { title: 'Memberships & affiliations', items: ['Ohio State Bar Association', 'Columbus Bar Association', 'Ohio Super Lawyers'] },
           { title: 'Bar admissions', items: ['Ohio', 'U.S. Court of Appeals for the Sixth Circuit', 'U.S. District Court for the Northern District of Ohio', 'U.S. District Court for the Southern District of Ohio'] }
         ]
@@ -180,13 +176,13 @@ class Component extends DCLogic {
             'Represented one of the country\u2019s largest financial institutions in nationwide portfolio sale-leaseback transactions involving more than 100 properties and 19 million square feet.',
             'Represented Sprint Nextel in a sale-leaseback of more than 3,000 cell tower sites across the country.'
           ]},
-          { title: 'Education', items: ['J.D., with Honors, The Ohio State University Michael E. Moritz College of Law, 1990', 'B.S. in Accounting, Case Western Reserve University, 1987'] },
+          { title: 'Education', items: ['J.D., with Honors, The Ohio State University Michael E. Moritz College of Law', 'B.S. in Accounting, Case Western Reserve University'] },
           { title: 'Memberships & affiliations', items: ['Ohio State Bar Association', 'Columbus Bar Association', 'Best Lawyers in America (2008–2012)', 'Ohio Super Lawyers (2007–2011)'] },
           { title: 'Bar admissions', items: ['Ohio'] }
         ]
       },
       'rick-j-gibson': {
-        name: 'Rick J. Gibson', role: 'Partner', initials: 'RG', focus: 'M&A · Financings · Tower Transactions · Franchising',
+        name: 'Rick J. Gibson', role: 'Partner', initials: 'RG', photo: 'rick-gibson.jpg', focus: 'M&A · Financings · Tower Transactions · Franchising',
         phone: '614.763.2240', email: 'rjgibson@lmng-law.com', linkedin: 'https://www.linkedin.com/in/rick-gibson-98784b8/',
         paragraphs: [
           'During his twenty years as a corporate lawyer, Rick Gibson has served as primary legal advisor on a variety of domestic and international business transactions, with a focus on mergers and acquisitions, financings (including credit agreements and equipment leasing), cell tower transactions, franchising, joint ventures, and corporate governance. He represents entrepreneurs, small businesses, and public and private companies across automotive, consumer product, equipment rental, franchising, insurance, restaurant, retail and telecommunications.',
@@ -203,9 +199,9 @@ class Component extends DCLogic {
             'More than $500 million of equipment lease financings across a variety of asset classes.'
           ]},
           { title: 'Education', items: [
-            'J.D., magna cum laude, University of Pittsburgh, 1996 — Order of the Coif; Articles Editor, Pittsburgh Law Review',
-            'M.B.A. (Finance), Loyola University of Chicago, 1994',
-            'B.B.A., magna cum laude (Information Systems), Loyola University of Chicago, 1991'
+            'J.D., magna cum laude, University of Pittsburgh — Order of the Coif; Articles Editor, Pittsburgh Law Review',
+            'M.B.A. (Finance), Loyola University of Chicago',
+            'B.B.A., magna cum laude (Information Systems), Loyola University of Chicago'
           ]},
           { title: 'Memberships & affiliations', items: ['American Bar Association — Business Law and Legal Opinion Sections', 'Ohio State Bar Association', 'Columbus Bar Association'] },
           { title: 'Bar admissions', items: ['New York', 'Ohio'] }
@@ -228,7 +224,7 @@ class Component extends DCLogic {
             'Successful defense of a federal government contractor in a federal debarment trial.',
             'Union organizing campaign involving 5,000 employees in the textile industry.'
           ]},
-          { title: 'Education', items: ['J.D., Vanderbilt University, 1978 — Articles Editor, Law Journal', 'B.A., cum laude, Zoology and Spanish Literature, Duke University, 1975'] },
+          { title: 'Education', items: ['J.D., Vanderbilt University — Articles Editor, Law Journal', 'B.A., cum laude, Zoology and Spanish Literature, Duke University'] },
           { title: 'Memberships & affiliations', items: ['Ohio State Bar Association', 'State Bar of Georgia', 'Legal 500', 'Chambers USA', 'Ohio and Georgia Super Lawyer'] },
           { title: 'Bar admissions', items: ['Georgia and Ohio', 'Federal and state courts in Georgia and Ohio'] }
         ]
@@ -247,14 +243,14 @@ class Component extends DCLogic {
             'Negotiated corporate and commercial transactions, including consulting, service and supply agreements.'
           ]},
           { title: 'Education', items: [
-            'J.D., The Ohio State University Michael E. Moritz College of Law, 2010 — Summa Cum Laude, Order of the Coif; Judicial Extern to the Hon. Edmund A. Sargus Jr., S.D. Ohio',
-            'B.A., Criminology, The Ohio State University, 2007 — Summa Cum Laude'
+            'J.D., The Ohio State University Michael E. Moritz College of Law — Summa Cum Laude, Order of the Coif; Judicial Extern to the Hon. Edmund A. Sargus Jr., S.D. Ohio',
+            'B.A., Criminology, The Ohio State University — Summa Cum Laude'
           ]},
           { title: 'Bar admissions', items: ['Ohio', 'Georgia'] }
         ]
       },
       'matthew-e-nakasian': {
-        name: 'Matthew E. Nakasian', role: 'Associate', initials: 'MN', focus: 'Real Estate & Finance · Business Transactions · Litigation',
+        name: 'Matthew E. Nakasian', role: 'Associate', initials: 'MN', photo: 'matt-nakasian.png', focus: 'Real Estate & Finance · Business Transactions · Litigation',
         phone: '614.505.2299', email: 'mnakasian@lmng-law.com', linkedin: '',
         paragraphs: [
           'Matt maintains a broad practice spanning the firm\u2019s transactional and litigation groups, with particular emphasis on real estate and finance. He drafts and negotiates real estate purchase agreements, lease agreements and corporate documents, and assists clients in structuring their transactions from formation through closing.',
@@ -269,8 +265,8 @@ class Component extends DCLogic {
             'Researched and drafted legal opinions and orders as extern to Judge Edmund A. Sargus Jr., U.S. District Court, Southern District of Ohio.'
           ]},
           { title: 'Education', items: [
-            'J.D., cum laude, University of Pittsburgh School of Law, 2022 — Lead Managing Editor, Journal of Law & Commerce; CALI Awards in Corporate Finance and Secured Transactions; Dean\u2019s Scholarship',
-            'B.S., Consumer and Family Financial Services (Certified Financial Planning Track), The Ohio State University, 2018'
+            'J.D., cum laude, University of Pittsburgh School of Law — Lead Managing Editor, Journal of Law & Commerce; CALI Awards in Corporate Finance and Secured Transactions; Dean\u2019s Scholarship',
+            'B.S., Consumer and Family Financial Services (Certified Financial Planning Track), The Ohio State University'
           ]},
           { title: 'Bar admissions', items: ['Ohio'] }
         ]

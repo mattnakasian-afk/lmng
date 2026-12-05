@@ -8,12 +8,8 @@
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/colors.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/typography.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/spacing.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/tokens/effects.css">
-  <link rel="stylesheet" href="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/styles.css">
-  <script src="_ds/lmng-design-system-e6bdbdba-9500-4d86-b36d-763e77cd300d/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="lmng-styles.css">
+  <script src="lmng-bundle.js"></script>
   <style>
   @keyframes navUnderline{from{border-bottom-color:transparent;color:inherit;opacity:0.75}to{opacity:1}}
   nav a[style*="border-bottom: 2px solid var(--brass"]{animation:navUnderline 1400ms cubic-bezier(0.22,1,0.36,1) 200ms backwards}
@@ -31,7 +27,7 @@
   <div style="background: {{ barBg }}; border-bottom: 1px solid {{ barBorder }}">
     <div style="max-width: 1240px; margin: 0 auto; height: 76px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: clamp(12px, 2vw, 24px)">
       <a href="home.dc.html" onClick="{{ goHome }}" style="text-decoration: none; display: flex; align-items: center; gap: 9px">
-        <img src="assets/logo-square.png" alt="LMNG" style="height: 48px; display: block; border: 1px solid {{ logoBorder }}">
+        <img src="logo-square.png" alt="LMNG" style="height: 48px; display: block; border: 1px solid {{ logoBorder }}">
         <span style="font-family: var(--font-body); font-weight: 500; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: {{ wordSub }}; line-height: 1.7">Attorneys<br>at Law</span>
       </a>
       <nav style="display: flex; align-items: center; gap: clamp(12px, 2.4vw, 30px); flex-shrink: 0">
@@ -59,7 +55,6 @@
             </div>
           </sc-if>
         </div>
-        <a href="contact.dc.html" onClick="{{ goContact }}" style="background: {{ ctaBg }}; color: {{ ctaColor }}; border-radius: 9999px; padding: 11px 22px; font-family: var(--font-body); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; flex: none" style-hover="opacity: 0.9" style-active="transform: scale(0.98)">Schedule a consultation</a>
       </div>
     </div>
   </div>
@@ -71,11 +66,11 @@ class Component extends DCLogic {
   index() {
     return [
       { title: 'Home', section: 'Page', href: 'home.dc.html', kw: 'homepage welcome' },
-      { title: 'About the firm', section: 'Page', href: 'about.dc.html', kw: 'history jones day founded 2012 values boutique' },
-      { title: 'Practice areas', section: 'Page', href: 'practice-areas.dc.html', kw: 'services what we do' },
-      { title: 'Attorneys', section: 'Page', href: 'attorneys.dc.html', kw: 'lawyers team bios' },
-      { title: 'Insights', section: 'Page', href: 'insights.dc.html', kw: 'articles publications reading news' },
-      { title: 'Contact / consultation', section: 'Page', href: 'contact.dc.html', kw: 'schedule phone address office powell intake' },
+      { title: 'Who we are', section: 'Page', href: 'about.dc.html', kw: 'about the firm history founded 2012 values boutique' },
+      { title: 'What we do', section: 'Page', href: 'practice-areas.dc.html', kw: 'practice areas services' },
+      { title: 'Our team', section: 'Page', href: 'attorneys.dc.html', kw: 'attorneys lawyers team bios' },
+      { title: 'Experience', section: 'Page', href: 'insights.dc.html', kw: 'insights representative work matters publications firm experience' },
+      { title: 'Contact', section: 'Page', href: 'contact.dc.html', kw: 'phone address office columbus powell intake' },
       { title: 'Business & Regulatory Counseling', section: 'Practice', href: 'practice-areas.dc.html', kw: 'governance contracts compliance succession buy-sell non-compete finra franchise' },
       { title: 'Business Transactions', section: 'Practice', href: 'practice-business-transactions.dc.html', kw: 'mergers acquisitions m&a financing joint ventures venture capital private placements buyouts' },
       { title: 'Litigation & Dispute Resolution', section: 'Practice', href: 'practice-areas.dc.html', kw: 'lawsuit trial arbitration mediation securities disputes commercial employment' },
@@ -101,10 +96,11 @@ class Component extends DCLogic {
     const inShell = window.name === 'lmng-shell' && !this.props.onNavigate;
     const links = [
       ['home', 'Home', 'home.dc.html'],
-      ['about', 'About', 'about.dc.html'],
-      ['practice', 'Practice Areas', 'practice-areas.dc.html'],
-      ['attorneys', 'Attorneys', 'attorneys.dc.html'],
-      ['insights', 'Insights', 'insights.dc.html']
+      ['about', 'Who We Are', 'about.dc.html'],
+      ['practice', 'What We Do', 'practice-areas.dc.html'],
+      ['attorneys', 'Our Team', 'attorneys.dc.html'],
+      ['insights', 'Experience', 'insights.dc.html'],
+      ['contact', 'Contact', 'contact.dc.html']
     ].map(([k, label, href]) => ({
       label, href, click: this.nav(href),
       weight: k === active ? 600 : 500,
