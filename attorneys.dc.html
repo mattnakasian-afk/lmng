@@ -57,9 +57,9 @@
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px">
       <sc-for list="{{ attorneys }}" as="at" hint-placeholder-count="6">
         <div style="border: 1px solid var(--ink-100); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 150ms ease, transform 150ms ease" style-hover="box-shadow: 0 2px 6px rgba(0,0,0,0.04), 0 6px 16px rgba(0,0,0,0.08); transform: translateY(-2px)">
-          <div style="aspect-ratio: 4 / 5; background: var(--paper-100); display: flex; align-items: center; justify-content: center; position: relative">
+          <div style="aspect-ratio: 4 / 3; background: var(--paper-100); display: flex; align-items: center; justify-content: center; position: relative">
             <span style="font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--ink-300)">{{ at.initials }}</span>
-            <div style="position: absolute; inset: 0; background-image: {{ at.photoBg }}; background-size: cover; background-position: center top"></div>
+            <div style="position: absolute; inset: 0; background-image: {{ at.photoBg }}; background-size: cover; background-position: center 20%"></div>
           </div>
           <div style="padding: 24px; display: flex; flex-direction: column; gap: 4px; flex: 1">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
